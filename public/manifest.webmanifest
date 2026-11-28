@@ -1,0 +1,21 @@
+{
+  "name": "Festival netradičných športov",
+  "short_name": "Festival",
+  "description": "Appka pre dobrovoľníkov a organizátorov Festivalu netradičných športov",
+  "lang": "sk",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0F1A",
+  "theme_color": "#0B0F1A",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "SOS", "short_name": "SOS", "url": "/sos", "icons": [{ "src": "/icon.svg", "sizes": "any" }] },
+    { "name": "Moja zmena", "short_name": "Zmena", "url": "/program", "icons": [{ "src": "/icon.svg", "sizes": "any" }] },
+    { "name": "Mapa", "short_name": "Mapa", "url": "/mapa", "icons": [{ "src": "/icon.svg", "sizes": "any" }] }
+  ]
+}

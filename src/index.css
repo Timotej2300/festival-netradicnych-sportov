@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: #0B0F1A;
+  color: #F4F6FB;
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+/* Pozadie: teplý "štadiónový" gradient, aby sklo malo čo rozmazávať */
+.app-bg {
+  background:
+    radial-gradient(60% 40% at 15% 0%, rgba(255, 90, 31, .45), transparent 70%),
+    radial-gradient(50% 35% at 100% 20%, rgba(56, 189, 248, .28), transparent 70%),
+    radial-gradient(50% 40% at 50% 100%, rgba(198, 244, 50, .20), transparent 70%),
+    #0B0F1A;
+  background-attachment: fixed;
+}
+
+/* Prístupnosť: viditeľný focus, rešpektovanie "znížený pohyb", žiadne náhodné zoomovanie vstupov na iOS */
+:focus-visible { outline: 2px solid #C6F432; outline-offset: 2px; }
+input, select, textarea { font-size: 16px; }
+button, a { -webkit-tap-highlight-color: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+/* Fallback pre prehliadače bez backdrop-filter */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass, .glass-strong { background: rgba(24, 30, 48, .92); }
+}
+/* Leaflet popupy v štýle appky */
+.leaflet-popup-content-wrapper { background: rgba(17, 22, 38, .92); color: #fff; border-radius: 16px; backdrop-filter: blur(16px); }
+.leaflet-popup-tip { background: rgba(17, 22, 38, .92); }
+.leaflet-container { background: #0B0F1A; font-family: Inter, system-ui, sans-serif; }
+
+@layer components {
+  .glass {
+    @apply border border-white/15 bg-white/10 backdrop-blur-glass;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .18);
+  }
+  .glass-strong {
+    @apply border border-white/20 bg-white/[.16] backdrop-blur-glass;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .25);
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold transition active:scale-[.97] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary { @apply btn bg-flame text-white shadow-[0_6px_24px_rgba(255,90,31,.45)] hover:brightness-110; }
+  .btn-glass { @apply btn glass hover:bg-white/20; }
+  .btn-lime { @apply btn bg-lime text-ink hover:brightness-105; }
+  .input {
+    @apply w-full rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-base text-white placeholder-white/40 outline-none backdrop-blur-md transition focus:border-lime/70 focus:bg-white/15;
+  }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-white/60; }
+  .display { @apply font-display font-extrabold uppercase leading-[.9] tracking-tight; }
+}
