@@ -51,7 +51,7 @@ function Splash({ text }: { text?: string }) {
 const S = ({ children }: { children: ReactNode }) => <Suspense fallback={<p className="p-6 text-white/50">Načítavam…</p>}>{children}</Suspense>
 
 export default function App() {
-  const { loading, session, profile, canAccess } = useAuth()
+  const { loading, session, canAccess } = useAuth()
 
   if (!isConfigured) {
     return <Splash text="Chýbajú VITE_SUPABASE_URL a VITE_SUPABASE_ANON_KEY. Nastav ich v .env alebo vo Vercel Environment Variables." />
@@ -66,7 +66,7 @@ export default function App() {
 
       {!session && <Route path="*" element={<Login />} />}
 
-      {session && !canAccess && <Route path="*" element={profile ? <Gate /> : <Splash />} />}
+      {session && !canAccess && <Route path="*" element={<Gate />} />}
 
       {session && canAccess && (
         <>

@@ -11,7 +11,23 @@ export default function Gate() {
   const [sent, setSent] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  if (!profile) return null
+  if (!profile) {
+    return (
+      <div className="app-bg flex min-h-full flex-col justify-center px-5 py-10">
+        <div className="mx-auto w-full max-w-md space-y-5">
+          <Brand small />
+          <div className="glass-strong space-y-4 rounded-3xl p-6">
+            <h1 className="display text-3xl">Účet nie je dokončený</h1>
+            <p className="text-white/80">Si prihlásený/á, ale k účtu chýba profil v databáze (alebo nie sú nasadené migrácie). Požiadaj administrátora, aby ti profil vytvoril, alebo skontroluj nastavenie Supabase.</p>
+            <div className="flex gap-3">
+              <button className="btn-glass flex-1" onClick={() => void refresh()}>Skontrolovať</button>
+              <button className="btn-glass" onClick={() => void signOut()}>Odhlásiť</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   const minor = ageFrom(profile.birth_date) < 18
   let title = 'Prístup nie je dostupný'
